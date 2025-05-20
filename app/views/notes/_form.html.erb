@@ -1,0 +1,13 @@
+<%= form_with(model: note, local: false, html: { id: "#{note.persisted? ? "edit_note_#{note.id}" : "new_note"}" }) do |form| %>
+  <div>
+    <%= form.label :title %>
+    <%= form.text_field :title %>
+  </div>
+
+  <div>
+    <%= form.label :body %>
+    <%= form.text_area :body %>
+  </div>
+
+  <%= form.submit note.persisted? ? "Update Note" : "Add Note" %>
+<% end %>

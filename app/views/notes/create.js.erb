@@ -1,0 +1,13 @@
+$("#notes-list").append(`
+  <li id="note_<%= @note.id %>">
+    <strong><%= j @note.title %></strong>: <%= j @note.body %>
+    <%= button_to "Delete", note_path(@note), method: :delete, remote: true, data: { confirm: "Are you sure?" }, id: "delete_button_#{@note.id}", form: { "data-remote": true } %>
+    <%= link_to "Edit this note", edit_note_path(@note), remote: true %>
+  </li>
+`);
+
+$("#new_note")[0].reset();
+
+
+
+

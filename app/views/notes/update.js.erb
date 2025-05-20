@@ -1,0 +1,9 @@
+// Replace the note in the list
+$("#note_<%= @note.id %>").html(`
+  <strong><%= j @note.title %></strong>: <%= j @note.body %>
+  <%= button_to "Delete", note_path(@note), method: :delete, remote: true, data: { confirm: "Are you sure?" }, id: "delete_button_#{@note.id}" %>
+  <%= link_to "Edit this note", edit_note_path(@note), remote: true %>
+`);
+
+// Reset the form back to "new" mode
+$("#note-form").html("<%= j render partial: 'form', locals: { note: Note.new } %>");

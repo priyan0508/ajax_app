@@ -1,0 +1,22 @@
+<h1>Notes</h1>
+
+<div id="note-form">
+  <%= render partial: 'form', locals: { note: Note.new } %>
+</div>
+
+
+<hr>
+
+<ul id="notes-list">
+  <% @notes.each do |note| %>
+    <li id="note_<%= note.id %>">
+      <strong><%= note.title %></strong>: <%= note.body %>
+      <%= button_to "Delete", note_path(note), method: :delete, remote: true, data: { confirm: "Are you sure?" }, id: "delete_button_#{note.id}" %>
+      <%= link_to "Edit this note", edit_note_path(note), remote: true %>
+    </li>
+  <% end %>
+</ul>
+
+
+
+

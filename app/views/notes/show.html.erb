@@ -1,0 +1,12 @@
+<p style="color: green"><%= notice %></p>
+
+<%= render @note %>
+
+<div>
+  <%= link_to "Edit this note", edit_note_path(@note), remote: true, id: "edit_note_link_#{@note.id}" %> |
+  <%= link_to "Back to notes", notes_path %>
+
+  <%= button_to "Delete", note_path(@note), method: :delete, remote: true, data: { confirm: "Are you sure?" }, id: "delete_button_#{@note.id}" %>
+
+
+</div>

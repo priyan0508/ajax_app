@@ -1,0 +1,7 @@
+<% notes.each do |note| %>
+  <li id="note_<%= note.id %>">
+    <strong><%= note.title %></strong>: <%= note.body %>
+    <button class="edit-note" data-id="<%= note.id %>" data-title="<%= note.title %>" data-body="<%= note.body %>">Edit</button>
+    <button class="delete-note" data-id="<%= note.id %>">Delete</button>
+  </li>
+<% end %>
